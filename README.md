@@ -14,11 +14,11 @@ Small shops often run into the same everyday headaches: selling items that are a
 
 - database/SalesManagerDB.sql - Creates the Customers, Products, and Sales tables, loads sample South African shop data (Lethabo Manzini, Pieter van der Merwe, Ayesha Patel, and Alon Mosk), and defines the vw_PowerBI_SalesSummary view.
 - csharp/BusinessSalesManager.cs - .NET 8 application logic that validates stock levels, saves sales inside a SQL transaction, deducts inventory, and supports restocking.
-- index.html - Interactive browser simulation that runs offline. Walks through the whole system in 4 stages: C# POS app, SQL database, Power BI dashboard, and the final business summary.
+- business_sales_manager.html - Interactive browser simulation that runs offline. Walks through the whole system in 4 stages: C# POS app, SQL database, Power BI dashboard, and the final business summary.
 
 ## The 4-Stage Interactive Model
 
-Open index.html in any browser. No install, no server, no internet needed.
+Open business_sales_manager.html in any browser. No install, no server, no internet needed.
 
 1. Stage 1 - C# POS App. Pick a customer, a product, and a quantity. Press Record Sale. Try ordering more than available stock and C# throws an InvalidOperationException and blocks the sale. This is the gatekeeper.
 2. Stage 2 - SQL Database. Press Execute SQL Transaction and inspect the tables. You can flip between dbo.Sales, dbo.Products, and dbo.Customers. A pie chart shows revenue share by category.
@@ -63,7 +63,7 @@ Products
 
 Browser version:
 
-1. Open index.html in Chrome, Edge, Safari, or Firefox.
+1. Open business_sales_manager.html in Chrome, Edge, Safari, or Firefox.
 2. Press Enter The Simulation.
 3. Work through Stage 1 to Stage 4.
 4. Try ordering more than available stock in Stage 1 to see the C# validation block the sale.
@@ -80,7 +80,7 @@ Power BI version:
 1. Open Power BI Desktop.
 2. Connect to your SQL Server with DirectQuery.
 3. Load the vw_PowerBI_SalesSummary view.
-4. The Stage 3 view in index.html shows what the dashboard looks like.
+4. The Stage 3 view in business_sales_manager.html shows what the dashboard looks like.
 
 ## What This Project Shows
 
