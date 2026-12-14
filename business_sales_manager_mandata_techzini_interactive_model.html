@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- 13 December 2026
+       Wrapped up the self-contained HTML shell for the Business Sales Manager interactive model
+       after finishing the final offline browser checks. Kept 100% of the CSS utility layer and
+       SVG/Canvas charts inline with zero external CDN dependencies so the simulation runs
+       reliably offline on any laptop or preview frame. -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Sales Manager — ManDATA TECHzini</title>
+  <style>
+    /* 23 October 2026
+       Started locking down the base reset and offline utility CSS layer modeled after my
+       SA Survival Tour framework. Provides predictable spacing, flexbox/grid utilities, and
+       crisp typography across both the dark cosmic particle intro and the clean light-mode
+       4-stage workspace. */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 100%;
+      color: inherit;
+    }
+
+    table {
+      border-collapse: collapse;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* Layout & Display Utilities */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-stretch { align-items: stretch; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .self-start { align-self: flex-start; }
+
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-6 { gap: 1.5rem; }
+    .gap-x-5 { column-gap: 1.25rem; }
+    .gap-y-2 { row-gap: 0.5rem; }
+
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+
+    /* Positioning & Z-Index */
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-0 { top: 0; }
+    .top-5 { top: 1.25rem; }
+    .right-5 { right: 1.25rem; }
+    .bottom-0 { bottom: 0; }
+    .bottom-6 { bottom: 1.5rem; }
+    .top-1\/4 { top: 25%; }
+    .left-1\/3 { left: 33.333333%; }
+    .left-1\/2 { left: 50%; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .-translate-y-1\/2 { transform: translateY(-50%); }
+
+    .z-10 { z-index: 10; }
+    .z-20 { z-index: 20; }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .z-\[90\] { z-index: 90; }
+    .z-\[100\] { z-index: 100; }
+    .z-\[120\] { z-index: 120; }
+
+    /* Sizing */
+    .w-full { width: 100%; }
+    .w-1\.5 { width: 0.375rem; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-3 { width: 0.75rem; }
+    .w-12 { width: 3rem; }
+    .w-28 { width: 7rem; }
+    .w-48 { width: 12rem; }
+    .w-\[440px\] { width: 440px; }
+    .w-\[540px\] { width: 540px; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-w-5xl { max-width: 64rem; }
+    .max-w-6xl { max-width: 72rem; }
+
+    .h-1 { height: 0.25rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-3 { height: 0.75rem; }
+    .h-12 { height: 3rem; }
+    .h-48 { height: 12rem; }
+    .h-52 { height: 13rem; }
+    .h-full { height: 100%; }
+    .h-\[440px\] { height: 440px; }
+    .h-\[540px\] { height: 540px; }
+    .max-h-64 { max-height: 16rem; }
+    .max-h-80 { max-height: 20rem; }
+    .min-h-screen { min-height: 100vh; }
+    .min-h-\[18px\] { min-height: 18px; }
+
+    /* Spacing */
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .ml-1 { margin-left: 0.25rem; }
+
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-8 { padding: 2rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-7 { padding-left: 1.75rem; padding-right: 1.75rem; }
+    .px-9 { padding-left: 2.25rem; padding-right: 2.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+
+    /* Typography */
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+
+    .uppercase { text-transform: uppercase; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .tracking-\[0\.2em\] { letter-spacing: 0.2em; }
+    .tracking-\[0\.22em\] { letter-spacing: 0.22em; }
+    .tracking-\[0\.25em\] { letter-spacing: 0.25em; }
+    .leading-\[1\.15\] { line-height: 1.15; }
+    .leading-relaxed { line-height: 1.625; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .underline { text-decoration: underline; }
+    .underline-offset-4 { text-underline-offset: 4px; }
+    .whitespace-pre { white-space: pre; }
+
+    /* Colors */
+    .bg-\[\#050811\] { background-color: #050811; }
+    .bg-white { background-color: #ffffff; }
+    .bg-white\/95 { background-color: rgba(255, 255, 255, 0.95); }
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-slate-200 { background-color: #e2e8f0; }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-slate-800\/80 { background-color: rgba(30, 41, 59, 0.8); }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-900\/80 { background-color: rgba(15, 23, 42, 0.8); }
+    .bg-slate-950 { background-color: #020617; }
+
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-amber-50\/90 { background-color: rgba(255, 251, 235, 0.9); }
+    .bg-amber-100 { background-color: #fef3c7; }
+    .bg-amber-400 { background-color: #fbbf24; }
+    .bg-amber-400\/20 { background-color: rgba(251, 191, 36, 0.2); }
+    .bg-amber-500 { background-color: #f59e0b; }
+
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-100 { background-color: #d1fae5; }
+    .bg-emerald-400 { background-color: #34d399; }
+    .bg-emerald-400\/20 { background-color: rgba(52, 211, 153, 0.2); }
+    .bg-emerald-500 { background-color: #10b981; }
+    .bg-emerald-600 { background-color: #059669; }
+
+    .bg-indigo-50 { background-color: #eef2ff; }
+    .bg-indigo-100 { background-color: #e0e7ff; }
+    .bg-indigo-600 { background-color: #4f46e5; }
+
+    .bg-purple-50 { background-color: #faf5ff; }
+    .bg-purple-100 { background-color: #f3e8ff; }
+    .bg-purple-600 { background-color: #7e22ce; }
+
+    .bg-blue-50 { background-color: #eff6ff; }
+    .bg-blue-100 { background-color: #dbeafe; }
+    .bg-blue-600 { background-color: #2563eb; }
+
+    .bg-rose-50 { background-color: #fff1f2; }
+    .bg-rose-100 { background-color: #ffe4e6; }
+    .bg-rose-500 { background-color: #f43f5e; }
+    .bg-rose-600 { background-color: #e11d48; }
+
+    .bg-gradient-to-br { background-image: linear-gradient(to bottom right, #fffbeb, #ffffff, #ecfdf5); }
+    .bg-gradient-to-r { background-image: linear-gradient(to right, var(--grad-from), var(--grad-via), var(--grad-to)); }
+    .from-cyan-400 { --grad-from: #22d3ee; }
+    .via-amber-400 { --grad-via: #fbbf24; }
+    .to-emerald-400 { --grad-to: #34d399; }
+    .from-emerald-400 { --grad-from: #34d399; }
+    .via-teal-300 { --grad-via: #5eead4; }
+    .to-amber-300 { --grad-to: #fcd34d; }
+
+    .text-white { color: #ffffff; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-900 { color: #0f172a; }
+    .text-slate-950 { color: #020617; }
+    .text-amber-300 { color: #fcd34d; }
+    .text-amber-300\/80 { color: rgba(252, 211, 77, 0.8); }
+    .text-amber-700 { color: #b45309; }
+    .text-amber-800 { color: #92400e; }
+    .text-amber-900 { color: #78350f; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-emerald-400 { color: #34d399; }
+    .text-emerald-700 { color: #047857; }
+    .text-emerald-800 { color: #065f46; }
+    .text-emerald-950 { color: #022c22; }
+    .text-indigo-600 { color: #4f46e5; }
+    .text-indigo-700 { color: #4338ca; }
+    .text-indigo-800 { color: #3730a3; }
+    .text-purple-700 { color: #7e22ce; }
+    .text-purple-800 { color: #6b21a8; }
+    .text-blue-700 { color: #1d4ed8; }
+    .text-blue-800 { color: #1e40af; }
+    .text-rose-700 { color: #be123c; }
+    .text-rose-800 { color: #9f1239; }
+    .text-rose-900 { color: #881337; }
+
+    /* Borders & Radius */
+    .border { border-width: 1px; border-style: solid; }
+    .border-2 { border-width: 2px; border-style: solid; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-300 { border-color: #cbd5e1; }
+    .border-slate-700 { border-color: #334155; }
+    .border-slate-700\/60 { border-color: rgba(51, 65, 85, 0.6); }
+    .border-slate-700\/80 { border-color: rgba(51, 65, 85, 0.8); }
+    .border-amber-200 { border-color: #fde68a; }
+    .border-amber-400 { border-color: #fbbf24; }
+    .border-amber-500 { border-color: #f59e0b; }
+    .border-emerald-200 { border-color: #a7f3d0; }
+    .border-emerald-400 { border-color: #34d399; }
+    .border-emerald-500 { border-color: #10b981; }
+    .border-indigo-200 { border-color: #c7d2fe; }
+    .border-indigo-500 { border-color: #6366f1; }
+    .border-purple-200 { border-color: #e9d5ff; }
+    .border-purple-500 { border-color: #a855f7; }
+    .border-blue-200 { border-color: #bfdbfe; }
+    .border-blue-500 { border-color: #3b82f6; }
+    .border-rose-200 { border-color: #fecdd3; }
+
+    .divide-y > * + * { border-top-width: 1px; border-top-style: solid; }
+    .divide-slate-200 > * + * { border-color: #e2e8f0; }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-sm { border-radius: 0.125rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.12); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.15); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.22); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.45); }
+
+    .blur-\[130px\] { filter: blur(130px); }
+    .backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .backdrop-blur-xl { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+    .opacity-0 { opacity: 0; }
+    .pointer-events-none { pointer-events: none; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-visible { overflow: visible; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .select-none { user-select: none; -webkit-user-select: none; }
+    .cursor-pointer { cursor: pointer; }
+    .transition { transition: all 0.2s ease; }
+
+    /* Hover States */
+    .hover\:bg-slate-50:hover { background-color: #f8fafc; }
+    .hover\:bg-slate-100:hover { background-color: #f1f5f9; }
+    .hover\:bg-slate-200:hover { background-color: #e2e8f0; }
+    .hover\:bg-slate-800:hover { background-color: #1e293b; }
+    .hover\:bg-amber-300:hover { background-color: #fcd34d; }
+    .hover\:bg-emerald-500:hover { background-color: #10b981; }
+    .hover\:bg-indigo-500:hover { background-color: #6366f1; }
+    .hover\:bg-purple-500:hover { background-color: #a855f7; }
+    .hover\:bg-blue-500:hover { background-color: #3b82f6; }
+    .hover\:bg-rose-100:hover { background-color: #ffe4e6; }
+    .hover\:bg-rose-500:hover { background-color: #f43f5e; }
+    .hover\:text-white:hover { color: #ffffff; }
+    .hover\:text-amber-700:hover { color: #b45309; }
+    .hover\:text-emerald-600:hover { color: #059669; }
+
+    @media (min-width: 640px) {
+      .sm\:block { display: block; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:self-center { align-self: center; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .sm\:col-span-5 { grid-column: span 5 / span 5; }
+      .sm\:col-span-7 { grid-column: span 7 / span 7; }
+      .sm\:gap-2 { gap: 0.5rem; }
+      .sm\:w-32 { width: 8rem; }
+      .sm\:h-32 { height: 8rem; }
+      .sm\:w-64 { width: 16rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:p-11 { padding: 2.75rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:px-12 { padding-left: 3rem; padding-right: 3rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    }
+
+    @media (min-width: 768px) {
+      .md\:flex-row { flex-direction: row; }
+      .md\:items-center { align-items: center; }
+      .md\:p-8 { padding: 2rem; }
+      .md\:text-5xl { font-size: 3rem; line-height: 1.1; }
+    }
+
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-6 { grid-column: span 6 / span 6; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+    }
+
+    /* 24 October 2026
+       Added the guided spotlight pulse rings and floating "CLICK HERE" badges so anyone
+       reviewing the model knows immediately which control executes the next architectural step. */
+    @keyframes pulseRing {
+      0% {
+        box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.85), 0 10px 25px -5px rgba(234, 179, 8, 0.4);
+      }
+      70% {
+        box-shadow: 0 0 0 14px rgba(234, 179, 8, 0), 0 10px 25px -5px rgba(234, 179, 8, 0.2);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(234, 179, 8, 0), 0 10px 25px -5px rgba(234, 179, 8, 0.2);
+      }
+    }
+
+    @keyframes floatBounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -5px); }
+    }
+
+    .spotlight-target {
+      position: relative;
+      z-index: 20;
+      outline: 3px solid #eab308 !important;
+      outline-offset: 3px;
+      animation: pulseRing 1.8s infinite;
+      border-radius: 0.85rem;
+    }
+
+    .press-here-badge {
+      position: absolute;
+      top: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #eab308, #ca8a04);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      animation: floatBounce 1.2s ease-in-out infinite;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .press-here-badge::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 5px 5px 0;
+      border-style: solid;
+      border-color: #ca8a04 transparent transparent transparent;
+    }
+
+    @keyframes ctaBlinkGlow {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 22px rgba(16, 185, 129, 0.75), 0 0 44px rgba(234, 179, 8, 0.45), inset 0 0 12px rgba(255, 255, 255, 0.35);
+        filter: brightness(1.06);
+      }
+      50% {
+        transform: scale(1.045);
+        box-shadow: 0 0 40px rgba(16, 185, 129, 1), 0 0 72px rgba(234, 179, 8, 0.85), inset 0 0 20px rgba(255, 255, 255, 0.65);
+        filter: brightness(1.26);
+      }
+    }
+
+    .cta-blink-btn {
+      animation: ctaBlinkGlow 1.35s ease-in-out infinite;
+    }
+
+    @keyframes stageDustOut {
+      0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0px) brightness(1);
+      }
+      55% {
+        opacity: 0.45;
+        transform: scale(1.03) translateY(-10px);
+        filter: blur(4px) brightness(1.35);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.95) translateY(-24px);
+        filter: blur(14px) brightness(1.6);
+      }
+    }
+
+    @keyframes stageDustIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.96) translateY(22px);
+        filter: blur(12px) brightness(1.4);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0px) brightness(1);
+      }
+    }
+
+    .stage-dust-exit {
+      animation: stageDustOut 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      pointer-events: none;
+    }
+
+    .stage-dust-enter {
+      animation: stageDustIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes rowHighlight {
+      0% { background-color: #fef08a; }
+      100% { background-color: #dcfce7; }
+    }
+    .updated-row {
+      animation: rowHighlight 0.9s ease forwards;
+      background-color: #dcfce7;
+    }
+
+    .overlay-fade-out {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .overlay-fade-in {
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pie-slice {
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      transform-origin: 110px 110px;
+      cursor: pointer;
+    }
+    .pie-slice:hover {
+      transform: scale(1.05);
+      opacity: 0.92;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- Full-screen cosmic dust burst canvas for smooth stage transitions -->
+  <canvas id="dustTransitionCanvas" class="fixed inset-0 z-[120] pointer-events-none hidden"></canvas>
+
+  <!-- 10 December 2026
+       Resumed work after a break to build the 3-Phase Particle Intro Overlay (Atomic Core ->
+       Phoenix Emergence -> LETHABO MANZINI). Includes a Skip Intro button so reviewers can
+       jump directly to the Main Menu anytime. -->
+  <div id="cinematicIntroOverlay" class="fixed inset-0 z-[100] bg-[#050811] flex items-center justify-center overflow-hidden select-none">
+    <canvas id="introCanvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 pointer-events-none">
+      <div class="w-48 sm:w-64 h-1 bg-slate-800/80 rounded-full overflow-hidden border border-slate-700/60">
+        <div id="introTimelineBar" class="h-full bg-gradient-to-r from-cyan-400 via-amber-400 to-emerald-400 w-0"></div>
+      </div>
+      <span id="introCaptionTag" class="text-[10px] font-mono uppercase tracking-[0.25em] text-amber-300/80">
+        Initializing Quantum Architecture...
+      </span>
+    </div>
+
+    <button id="skipIntroBtn" type="button"
+      class="absolute top-5 right-5 z-30 px-3.5 py-1.5 rounded-full bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold border border-slate-700/80 backdrop-blur-md transition cursor-pointer">
+      Skip Intro &rarr;
+    </button>
+  </div>
+
+  <!-- 11 December 2026
+       Main Menu Overlay featuring my inline SVG circular ManDATA TECHzini avatar logo,
+       a plain-English ("human eyes") architectural overview of C#, SQL, and Power BI,
+       and the glowing Enter The Simulation CTA button. -->
+  <div id="mainMenuOverlay" class="fixed inset-0 z-[90] bg-gradient-to-br from-amber-50 via-white to-emerald-50 text-slate-900 flex items-center justify-center p-4 sm:p-8 overflow-y-auto opacity-0 pointer-events-none">
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full bg-amber-400/20 blur-[130px]"></div>
+      <div class="absolute bottom-0 left-1/3 w-[440px] h-[440px] rounded-full bg-emerald-400/20 blur-[130px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-3xl w-full bg-white/95 backdrop-blur-xl border border-slate-200 rounded-2xl p-8 sm:p-11 shadow-2xl text-center space-y-6 my-auto">
+      <div class="flex justify-center">
+        <svg viewBox="0 0 400 400" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full shadow-xl" role="img" aria-label="ManDATA TECHzini — Lethabo Manzini Logo">
+          <defs>
+            <clipPath id="innerLogoClip">
+              <circle cx="200" cy="200" r="144" />
+            </clipPath>
+            <path id="topArcPath" d="M 52,200 A 148,148 0 1,1 348,200" />
+            <path id="bottomArcPath" d="M 48,212 A 154,154 0 0,0 352,212" />
+            <linearGradient id="suitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2c3545" />
+              <stop offset="100%" stop-color="#171d28" />
+            </linearGradient>
+            <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#a66f53" />
+              <stop offset="60%" stop-color="#8b563c" />
+              <stop offset="100%" stop-color="#6e402a" />
+            </linearGradient>
+          </defs>
+
+          <circle cx="200" cy="200" r="198" fill="#0d2542" />
+          <circle cx="200" cy="200" r="147" fill="none" stroke="#4ef2d2" stroke-width="4.5" />
+          <circle cx="200" cy="200" r="154" fill="none" stroke="#22b8cf" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.7" />
+
+          <g stroke="#38d9a9" stroke-width="2" fill="none" opacity="0.85">
+            <path d="M 44 135 L 26 146 L 26 254 L 44 265" />
+            <path d="M 356 135 L 374 146 L 374 254 L 356 265" />
+            <rect x="64" y="176" width="8" height="48" stroke="#4ef2d2" />
+            <rect x="328" y="176" width="8" height="48" stroke="#4ef2d2" />
+          </g>
+          <circle cx="38" cy="122" r="4" fill="#4ef2d2" />
+          <circle cx="38" cy="278" r="4" fill="#4ef2d2" />
+          <circle cx="362" cy="122" r="4" fill="#4ef2d2" />
+          <circle cx="362" cy="278" r="4" fill="#4ef2d2" />
+
+          <text fill="#4ef2d2" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="900" font-size="33" letter-spacing="1.5">
+            <textPath href="#topArcPath" startOffset="50%" text-anchor="middle">ManDATA TECHzini</textPath>
+          </text>
+          <text fill="#4ef2d2" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="800" font-size="25" letter-spacing="2">
+            <textPath href="#bottomArcPath" startOffset="50%" text-anchor="middle">LETHABO MANZINI</textPath>
+          </text>
+
+          <g clip-path="url(#innerLogoClip)">
+            <rect x="50" y="50" width="300" height="300" fill="#102a4a" />
+            <g stroke="#2b5b84" stroke-width="1.5" fill="none" opacity="0.75">
+              <path d="M 85 95 L 115 95 L 115 165 L 95 185" />
+              <circle cx="85" cy="95" r="3" />
+              <path d="M 315 105 L 285 105 L 285 180 L 310 205" />
+              <circle cx="315" cy="105" r="3" />
+              <path d="M 75 235 L 110 235 L 110 275" />
+              <path d="M 325 235 L 290 235 L 290 275" />
+            </g>
+
+            <path d="M 62 355 C 74 295, 118 274, 156 264 L 244 264 C 282 274, 326 295, 338 355 Z" fill="url(#suitGrad)" stroke="#0b111a" stroke-width="2.5" />
+            <polygon points="162,258 238,258 224,348 176,348" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+            <polygon points="156,262 178,262 192,348 144,348" fill="#1e2634" stroke="#0b111a" stroke-width="2" />
+            <polygon points="244,262 222,262 208,348 256,348" fill="#1e2634" stroke="#0b111a" stroke-width="2" />
+            <polygon points="191,278 209,278 205,294 195,294" fill="#233754" stroke="#0f172a" stroke-width="1.5" />
+            <polygon points="195,294 205,294 211,350 189,350" fill="#294061" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="194" y1="308" x2="207" y2="316" stroke="#476996" stroke-width="2" />
+            <line x1="192" y1="324" x2="209" y2="333" stroke="#476996" stroke-width="2" />
+
+            <path d="M 168 218 L 168 264 Q 200 282 232 264 L 232 218 Z" fill="#7c4b34" stroke="#2d1810" stroke-width="2" />
+            <polygon points="166,246 196,276 174,292 156,264" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+            <polygon points="234,246 204,276 226,292 244,264" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+
+            <ellipse cx="146" cy="176" rx="8" ry="16" fill="#7c4b34" stroke="#2d1810" stroke-width="2" />
+            <ellipse cx="254" cy="176" rx="8" ry="16" fill="#7c4b34" stroke="#2d1810" stroke-width="2" />
+
+            <path d="M 148 142 C 148 92, 252 92, 252 142 L 249 194 C 246 226, 222 246, 200 246 C 178 246, 154 226, 151 194 Z" fill="url(#skinGrad)" stroke="#2d1810" stroke-width="2.2" />
+            <path d="M 148 148 C 148 86, 252 86, 252 148 C 248 126, 236 116, 200 116 C 164 116, 152 126, 148 148 Z" fill="#231815" />
+
+            <path d="M 162 152 Q 176 146 190 151" fill="none" stroke="#1f1411" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M 210 151 Q 224 146 238 152" fill="none" stroke="#1f1411" stroke-width="3.5" stroke-linecap="round" />
+
+            <ellipse cx="176" cy="162" rx="10" ry="5.5" fill="#ffffff" stroke="#2d1810" stroke-width="1.5" />
+            <circle cx="176" cy="162" r="4.2" fill="#1e130f" />
+            <circle cx="174.5" cy="160.8" r="1.2" fill="#ffffff" />
+
+            <ellipse cx="224" cy="162" rx="10" ry="5.5" fill="#ffffff" stroke="#2d1810" stroke-width="1.5" />
+            <circle cx="224" cy="162" r="4.2" fill="#1e130f" />
+            <circle cx="222.5" cy="160.8" r="1.2" fill="#ffffff" />
+
+            <path d="M 196 164 L 193 190 Q 200 196 207 190 L 204 164" fill="none" stroke="#593220" stroke-width="2" stroke-linecap="round" />
+            <path d="M 189 192 Q 194 196 200 195 Q 206 196 211 192" fill="none" stroke="#3b1f13" stroke-width="2.2" stroke-linecap="round" />
+
+            <path d="M 183 212 Q 194 207 200 209 Q 206 207 217 212 Q 200 215 183 212 Z" fill="#6d3a2c" />
+            <path d="M 184 212 Q 200 223 216 212 Q 200 215 184 212 Z" fill="#b87362" stroke="#4a261b" stroke-width="1.2" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="space-y-3">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold uppercase tracking-[0.22em]">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          Manzini's Tech &amp; Data Lab
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15] pt-1">
+          Business Sales Manager:
+          <span class="block text-emerald-700 mt-1.5">
+            C#, SQL &amp; Power BI Retail Engine
+          </span>
+        </h1>
+      </div>
+
+      <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal">
+        An interactive 3-tier business architecture model by <strong class="text-slate-900 font-semibold">Lethabo Manzini</strong>. See in human eyes how a <strong class="text-purple-700 font-semibold">C# Point-of-Sale App</strong> validates sales and stock, writes ACID transactions into a <strong class="text-blue-700 font-semibold">SQL Relational Database</strong>, and powers live <strong class="text-amber-700 font-semibold">Power BI</strong> daily sales &amp; best-selling product insights.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-slate-700">
+        <span class="px-3 py-1.5 rounded-lg bg-purple-50 text-purple-800 border border-purple-200">C# .NET 8 POS App</span>
+        <span class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-800 border border-blue-200">SQL Server / T-SQL</span>
+        <span class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">Power BI DAX</span>
+        <span class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">Real SA SME Retail Data</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200">GitHub Blueprint</span>
+      </div>
+
+      <div class="pt-2 pb-1 flex flex-col items-center gap-4">
+        <button id="enterSimulationBtn" type="button"
+          class="cta-blink-btn px-9 sm:px-12 py-4 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 text-slate-950 font-extrabold text-sm sm:text-lg uppercase tracking-wider cursor-pointer border border-emerald-500 flex items-center gap-3">
+          <span>Enter The Simulation</span>
+          <span class="text-lg sm:text-xl">&rarr;</span>
+        </button>
+
+        <button id="replayIntroBtn" type="button"
+          class="text-xs font-semibold text-slate-500 hover:text-amber-700 transition underline underline-offset-4 cursor-pointer">
+          Replay Intro Sequence
+        </button>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 text-xs text-slate-500">
+        ManDATA TECHzini Portfolio Architecture &bull; Interactive Browser Simulation + Ready-to-Clone GitHub Code
+      </div>
+    </div>
+  </div>
+
+  <!-- 12 December 2026
+       4-Stage Guided Workspace Wrapper with sticky header navigation (Back, Stage 1-4 Pills,
+       Restart, and Exit to Main Menu). -->
+  <div id="simulationAppWrapper" class="min-h-screen flex flex-col bg-slate-100 text-slate-900 hidden">
+
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button id="globalBackBtn" type="button"
+              class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs border border-slate-300 transition flex items-center gap-1.5 cursor-pointer">
+              <span>&larr; Back</span>
+            </button>
+            <div class="hidden sm:block">
+              <div class="text-xs font-bold text-amber-700 uppercase tracking-wider">Manzini's Tech &amp; Data Lab</div>
+              <div class="text-xs text-slate-500">Business Sales Manager &bull; C# | SQL | Power BI</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2" id="stageHeaderIndicators">
+            <button type="button" data-stage-dot="1" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 cursor-pointer">Stage 1: C# App</button>
+            <span class="text-slate-400 text-xs">&rarr;</span>
+            <button type="button" data-stage-dot="2" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-300 cursor-pointer">Stage 2: SQL DB</button>
+            <span class="text-slate-400 text-xs">&rarr;</span>
+            <button type="button" data-stage-dot="3" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-300 cursor-pointer">Stage 3: Power BI</button>
+            <span class="text-slate-400 text-xs">&rarr;</span>
+            <button type="button" data-stage-dot="4" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-300 cursor-pointer">Stage 4: Summary</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="globalRestartBtn" type="button"
+              class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs border border-slate-300 transition cursor-pointer">
+              Restart
+            </button>
+            <button id="globalExitBtn" type="button"
+              class="px-3.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs border border-rose-200 transition cursor-pointer">
+              Exit
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="stageViewport" class="flex-1 flex items-center justify-center p-4 sm:p-6 md:p-8">
+
+      <!-- ===================================================================== -->
+      <!-- STAGE 1: C# POINT-OF-SALE & BUSINESS RULE VALIDATION APP              -->
+      <!-- ===================================================================== -->
+      <section id="screenStage1" class="stage-screen hidden w-full max-w-5xl bg-white text-slate-900 rounded-2xl shadow-xl border border-slate-200 p-5 sm:p-8 space-y-6">
+        <div class="bg-purple-50 text-slate-900 rounded-xl p-4 sm:p-5 border border-purple-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded bg-purple-600 text-white font-bold text-xs uppercase tracking-wider">
+              Stage 1 of 4 &bull; C# Desktop / POS Application Layer
+            </span>
+            <h2 class="text-base sm:text-xl font-bold text-slate-900">
+              Step 1: Choose a product &amp; customer, then press <span class="text-purple-700">Record Sale in C# App</span>.
+            </h2>
+            <p class="text-xs text-slate-600">
+              In human eyes: C# is the shop counter software. It calculates totals and blocks orders if warehouse stock is too low before touching the SQL database.
+            </p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-white text-purple-800 text-xs font-mono font-semibold border border-purple-200">
+            OrderService.cs (.NET 8)
+          </span>
+        </div>
+
+        <!-- C# Validation Feedback Alert Banner -->
+        <div id="csharpAlertBanner" class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium flex flex-wrap items-center justify-between gap-2">
+          <span id="csharpAlertText">
+            <strong>C# Guard Active:</strong> Select an item and quantity below. Try ordering more than available stock to see C# throw an <code class="font-mono font-bold">InvalidOperationException</code>!
+          </span>
+          <button id="quickRestockStage1Btn" type="button" class="hidden px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs cursor-pointer">
+            +5 Restock Item
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: C# POS Form -->
+          <div class="lg:col-span-6 bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-700">New Point-of-Sale Transaction</span>
+              <button type="button" id="toggleAddCustomerBtn" class="text-xs font-bold text-purple-700 hover:underline cursor-pointer">
+                + Register New Customer
+              </button>
+            </div>
+
+            <!-- Inline Add Customer Mini-Form -->
+            <div id="addCustomerPanel" class="hidden p-3.5 rounded-xl bg-purple-50 border border-purple-200 space-y-2.5">
+              <div class="text-xs font-bold text-purple-900">Register New SME Customer</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input type="text" id="newCustomerName" placeholder="Customer / Business Name" class="px-3 py-2 rounded-lg bg-white border border-purple-200 text-xs" />
+                <input type="text" id="newCustomerCity" placeholder="City (e.g. Sandton, Midrand)" class="px-3 py-2 rounded-lg bg-white border border-purple-200 text-xs" />
+              </div>
+              <button type="button" id="saveCustomerBtn" class="w-full py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs cursor-pointer">
+                Save Customer to C# Memory
+              </button>
+            </div>
+
+            <div>
+              <label for="posCustomerSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                1. Select Customer Account
+              </label>
+              <select id="posCustomerSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900"></select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label for="posProductSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                  2. Select Product (SKU)
+                </label>
+                <select id="posProductSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900"></select>
+              </div>
+              <div>
+                <label for="posQtyInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                  3. Quantity
+                </label>
+                <input type="number" id="posQtyInput" min="1" max="50" value="1" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900" />
+              </div>
+            </div>
+
+            <!-- Live C# Calculation Box -->
+            <div class="bg-white rounded-xl p-4 border border-slate-200 space-y-1.5 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-500">Current Warehouse Stock:</span>
+                <span id="posStockDisplay" class="font-mono font-bold text-slate-900">12 units</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Unit Price (ZAR):</span>
+                <span id="posUnitPriceDisplay" class="font-mono font-semibold text-slate-900">R14,500</span>
+              </div>
+              <div class="flex justify-between pt-2 border-t border-slate-200 text-sm">
+                <span class="font-bold text-slate-800">Calculated Order Total:</span>
+                <span id="posTotalDisplay" class="font-mono font-extrabold text-purple-700">R14,500</span>
+              </div>
+            </div>
+
+            <div class="pt-3 flex justify-center">
+              <div id="stage1BtnWrapper" class="spotlight-target w-full">
+                <span id="badgeStage1" class="press-here-badge">CLICK HERE</span>
+                <button id="recordSaleBtn" type="button"
+                  class="w-full py-3.5 px-5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-sm shadow-md transition cursor-pointer">
+                  Record Sale in C# App
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Warehouse Stock Snapshot -->
+          <div class="lg:col-span-6 bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Live Warehouse Inventory (C# Cache)</span>
+              <span class="text-[11px] font-mono text-slate-500">6 Active SKUs</span>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-900 border-b border-slate-200">
+                    <th class="py-2.5 px-3 font-bold">SKU</th>
+                    <th class="py-2.5 px-3 font-bold">Product</th>
+                    <th class="py-2.5 px-3 font-bold text-right">Price</th>
+                    <th class="py-2.5 px-3 font-bold text-right">Stock</th>
+                  </tr>
+                </thead>
+                <tbody id="stage1StockBody" class="divide-y divide-slate-200"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button id="moveToStage2Btn" type="button"
+            class="hidden px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white border-2 border-emerald-400 font-bold text-sm sm:text-base shadow-lg transition flex items-center gap-2 cursor-pointer spotlight-target">
+            <span>Move to Stage 2: SQL Relational Database</span>
+            <span class="text-lg">&rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- STAGE 2: SQL RELATIONAL DATABASE ENGINE & LIVE TABLES                 -->
+      <!-- ===================================================================== -->
+      <section id="screenStage2" class="stage-screen hidden w-full max-w-6xl bg-white text-slate-900 rounded-2xl shadow-xl border border-slate-200 p-5 sm:p-8 space-y-6">
+        <div class="bg-blue-50 text-slate-900 rounded-xl p-4 sm:p-5 border border-blue-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded bg-blue-600 text-white font-bold text-xs uppercase tracking-wider">
+              Stage 2 of 4 &bull; SQL Server Relational Database
+            </span>
+            <h2 class="text-base sm:text-xl font-bold text-slate-900">
+              Step 2: Press <span class="text-blue-700">Execute SQL Transaction &amp; Audit Tables</span> to commit data and inspect linked tables.
+            </h2>
+            <p class="text-xs text-slate-600">
+              In human eyes: SQL is the permanent filing cabinet. It links <code class="font-mono font-bold">Sales</code>, <code class="font-mono font-bold">Products</code>, and <code class="font-mono font-bold">Customers</code> with Foreign Keys so no receipt is ever lost.
+            </p>
+          </div>
+
+          <div id="stage2BtnWrapper" class="spotlight-target">
+            <span id="badgeStage2" class="press-here-badge">CLICK HERE</span>
+            <button id="executeSqlBtn" type="button"
+              class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm shadow-md transition cursor-pointer">
+              Execute SQL Transaction &amp; Audit Tables
+            </button>
+          </div>
+        </div>
+
+        <!-- 4-Node SQL ACID Pipeline -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="sql-pipe-node p-3.5 rounded-xl border border-slate-200 bg-slate-50 transition">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Step 01</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">Parameterized Call</div>
+            <div class="text-xs text-slate-500 mt-1">C# sends safe <code class="font-mono">@CustID, @ProdID, @Qty</code></div>
+          </div>
+          <div class="sql-pipe-node p-3.5 rounded-xl border border-slate-200 bg-slate-50 transition">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Step 02</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">BEGIN TRANSACTION</div>
+            <div class="text-xs text-slate-500 mt-1">Locks row to prevent double-selling</div>
+          </div>
+          <div class="sql-pipe-node p-3.5 rounded-xl border border-slate-200 bg-slate-50 transition">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Step 03</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">INSERT &amp; UPDATE</div>
+            <div class="text-xs text-slate-500 mt-1">Writes invoice &amp; deducts <code class="font-mono">StockQty</code></div>
+          </div>
+          <div class="sql-pipe-node p-3.5 rounded-xl border border-slate-200 bg-slate-50 transition">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Step 04</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">COMMIT &amp; View Sync</div>
+            <div class="text-xs text-slate-500 mt-1">Exposes clean view to Power BI</div>
+          </div>
+        </div>
+
+        <!-- Left: T-SQL Console | Right: Relational Tables + Category Revenue SVG Pie -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-5 bg-slate-900 text-slate-200 rounded-xl p-4 border border-slate-700 flex flex-col justify-between space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+              <span class="text-xs font-mono font-bold text-amber-300">SalesManagerDB — T-SQL Execution Log</span>
+              <span id="sqlStatusTag" class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-mono font-bold">WAITING</span>
+            </div>
+            <pre id="sqlConsolePre" class="font-mono text-xs text-emerald-300 overflow-x-auto leading-relaxed py-2">-- Waiting for user to press [Execute SQL Transaction]...
+-- Relational Tables Ready:
+--   dbo.Customers (PK: CustomerID)
+--   dbo.Products  (PK: ProductID)
+--   dbo.Sales     (PK: SaleID, FK: CustomerID, ProductID)</pre>
+            <div class="text-[11px] text-slate-400 border-t border-slate-700 pt-2">
+              ACID Guarantee: If the power fails mid-sale, SQL rolls back both stock deduction and invoice creation automatically.
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex gap-1.5">
+                <button type="button" data-sqltab="sales" class="sql-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white cursor-pointer">dbo.Sales</button>
+                <button type="button" data-sqltab="products" class="sql-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 cursor-pointer">dbo.Products</button>
+                <button type="button" data-sqltab="customers" class="sql-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 cursor-pointer">dbo.Customers</button>
+              </div>
+              <span class="text-xs font-mono text-slate-500">Live Relational Records</span>
+            </div>
+
+            <div class="overflow-x-auto max-h-64 rounded-xl border border-slate-200 bg-white">
+              <table class="w-full text-left text-xs">
+                <thead id="sqlInspectorHead" class="bg-slate-100 text-slate-900 border-b border-slate-200 font-mono"></thead>
+                <tbody id="sqlInspectorBody" class="divide-y divide-slate-200 font-mono"></tbody>
+              </table>
+            </div>
+
+            <!-- Interactive SVG Pie Chart of Revenue Share by Category -->
+            <div id="sqlPieSection" class="hidden pt-2 border-t border-slate-200">
+              <div class="text-xs font-bold text-slate-800 mb-2">SQL View Output: Revenue Share by Product Category</div>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                <div class="sm:col-span-5 flex flex-col items-center">
+                  <svg id="categoryPieSvg" viewBox="0 0 220 220" class="w-48 h-48 overflow-visible"></svg>
+                  <div id="pieHoverText" class="text-[11px] font-semibold text-blue-700 mt-1 text-center min-h-[18px]">
+                    Hover any slice for exact ZAR revenue
+                  </div>
+                </div>
+                <div id="categoryLegendBox" class="sm:col-span-7 space-y-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button id="moveToStage3Btn" type="button"
+            class="hidden px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white border-2 border-emerald-400 font-bold text-sm sm:text-base shadow-lg transition flex items-center gap-2 cursor-pointer spotlight-target">
+            <span>Move to Stage 3: Power BI Executive Dashboard</span>
+            <span class="text-lg">&rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- STAGE 3: POWER BI EXECUTIVE DASHBOARD (DAILY SALES & BEST SELLERS)    -->
+      <!-- ===================================================================== -->
+      <section id="screenStage3" class="stage-screen hidden w-full max-w-6xl bg-white text-slate-900 rounded-2xl shadow-xl border border-slate-200 p-5 sm:p-8 space-y-6">
+        <div class="bg-amber-50 text-slate-900 rounded-xl p-4 sm:p-5 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider">
+              Stage 3 of 4 &bull; Power BI Executive Dashboard
+            </span>
+            <h2 class="text-base sm:text-xl font-bold text-slate-900">
+              Step 3: Inspect Daily Sales, Best-Selling Products, and test <span class="text-amber-700">+5 Restock</span> alerts.
+            </h2>
+            <p class="text-xs text-slate-600">
+              In human eyes: Power BI reads the SQL database and translates thousands of rows into visual KPIs so the business owner knows what makes money and what needs restocking.
+            </p>
+          </div>
+          <span class="px-3 py-1.5 rounded-full bg-white text-amber-800 text-xs font-mono font-bold border border-amber-200">
+            Power BI DirectQuery: LIVE
+          </span>
+        </div>
+
+        <!-- 4 Executive KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Total 7-Day Revenue</div>
+            <div id="pbiKpiRevenue" class="text-2xl font-extrabold text-slate-900 mt-1 font-mono">R0</div>
+            <div id="pbiKpiOrders" class="text-xs text-slate-600 mt-0.5">0 completed invoices</div>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Best-Selling Product</div>
+            <div id="pbiKpiBestProduct" class="text-base font-extrabold text-slate-900 mt-1 truncate">—</div>
+            <div id="pbiKpiBestUnits" class="text-xs text-amber-800 font-semibold mt-0.5">0 units sold</div>
+          </div>
+          <div class="p-4 rounded-xl bg-blue-50 border border-blue-200">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Average Order Value</div>
+            <div id="pbiKpiAov" class="text-2xl font-extrabold text-slate-900 mt-1 font-mono">R0</div>
+            <div class="text-xs text-slate-600 mt-0.5">DAX: DIVIDE([Revenue], [Orders])</div>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-rose-700">Low-Stock Alerts (&le; 4)</div>
+            <div id="pbiKpiLowStock" class="text-2xl font-extrabold text-rose-700 mt-1 font-mono">0 Items</div>
+            <div class="text-xs text-slate-600 mt-0.5">Click +5 below to replenish</div>
+          </div>
+        </div>
+
+        <!-- Charts Grid: Left = Daily Sales SVG Bar Chart | Right = Best-Selling Products & Stock Action -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-6 bg-slate-50 rounded-xl p-5 border border-slate-200 flex flex-col justify-between space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Daily Sales Revenue Trend (Mon – Sun)</h3>
+                <p class="text-[11px] text-slate-500">Your Stage 1 sale is added automatically to Today (Sun)</p>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-mono text-[10px] font-bold">ZAR</span>
+            </div>
+
+            <div class="w-full">
+              <svg id="dailySalesSvg" viewBox="0 0 460 210" class="w-full h-52 overflow-visible"></svg>
+            </div>
+            <div id="dailyBarHoverReadout" class="text-xs font-semibold text-center text-slate-600 min-h-[18px]">
+              Hover any day bar to inspect exact daily revenue
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Best-Selling Products &amp; Stock Health</h3>
+                <p class="text-[11px] text-slate-500">Ranked by total units sold &bull; Replenish low stock live</p>
+              </div>
+            </div>
+            <div id="pbiBestSellerList" class="space-y-2.5 max-h-64 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-3 border-t border-slate-200">
+          <p class="text-xs text-slate-500">
+            Proceed to the final executive summary to inspect the complete product rankings, VIP customer spend, and how all 3 layers fit together.
+          </p>
+          <div class="relative self-start sm:self-center">
+            <span class="press-here-badge">NEXT STEP</span>
+            <button id="moveToStage4Btn" type="button"
+              class="px-7 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-amber-500 font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2 cursor-pointer spotlight-target">
+              <span>Move to Stage 4: Business Summary</span>
+              <span class="text-lg">&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- STAGE 4: END-TO-END BUSINESS SUMMARY & BEST-SELLING MATRIX            -->
+      <!-- ===================================================================== -->
+      <section id="screenStage4" class="stage-screen hidden w-full max-w-6xl bg-white text-slate-900 rounded-2xl shadow-xl border border-slate-200 p-5 sm:p-8 space-y-6">
+        <div class="bg-emerald-50 text-slate-900 rounded-xl p-4 sm:p-5 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded bg-emerald-600 text-white font-bold text-xs uppercase tracking-wider">
+              Stage 4 of 4 &bull; End-to-End Business Summary &amp; Rankings
+            </span>
+            <h2 class="text-lg sm:text-2xl font-bold text-slate-900 mt-1">
+              Business Sales Manager — Full Performance &amp; Architecture Summary
+            </h2>
+          </div>
+          <span id="stage4SummaryChip" class="px-3 py-1.5 rounded-full text-xs font-bold bg-white text-emerald-800 border border-emerald-200">
+            All 3 Layers Synchronized
+          </span>
+        </div>
+
+        <!-- 3 Executive Highlight Cards (Best Seller, VIP Customer, Inventory Status) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="stage4HighlightCards"></div>
+
+        <!-- Complete Ranked Product Performance Matrix -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">
+              Complete Product Sales &amp; Stock Matrix (Ranked #1 Best-Selling to #6)
+            </h3>
+            <span class="text-xs text-slate-500">Live figures aggregated from SQL Sales &amp; Inventory</span>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-900 border-b border-slate-200">
+                  <th class="py-3 px-3 font-bold">Rank</th>
+                  <th class="py-3 px-3 font-bold">SKU</th>
+                  <th class="py-3 px-3 font-bold">Product Name</th>
+                  <th class="py-3 px-3 font-bold">Category</th>
+                  <th class="py-3 px-3 font-bold text-right">Unit Price</th>
+                  <th class="py-3 px-3 font-bold text-right">Units Sold</th>
+                  <th class="py-3 px-3 font-bold text-right">Stock Left</th>
+                  <th class="py-3 px-3 font-bold text-right">Total Revenue</th>
+                  <th class="py-3 px-3 font-bold">Stock Status</th>
+                </tr>
+              </thead>
+              <tbody id="stage4MatrixBody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- How C#, SQL & Power BI Work Together (In Human Eyes) -->
+        <div class="bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-700">
+            How the 3-Tier Business Model Works Together (In Human Eyes)
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-purple-50 border border-purple-200 space-y-1">
+              <div class="font-extrabold text-purple-900">1. C# = The Shop Counter &amp; Gatekeeper</div>
+              <p class="text-slate-700 leading-relaxed">
+                Captures customer orders, calculates totals in Rands, and checks warehouse shelves so staff can never sell stock they don't have.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 space-y-1">
+              <div class="font-extrabold text-blue-900">2. SQL = The Permanent Filing Cabinet</div>
+              <p class="text-slate-700 leading-relaxed">
+                Stores every customer, product, and receipt in linked relational tables, automatically deducting sold items from stock safely.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1">
+              <div class="font-extrabold text-amber-900">3. Power BI = The Owner's Decision Board</div>
+              <p class="text-slate-700 leading-relaxed">
+                Turns raw database rows into clear daily sales trends, best-selling product rankings, and instant low-stock reorder alerts.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Manzini's Tech & Data Lab Footer & Session Controls -->
+        <div class="bg-emerald-50 text-slate-900 rounded-xl p-5 sm:p-6 border border-emerald-200 shadow-sm space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">
+                ManDATA TECHzini &bull; Lethabo Manzini
+              </div>
+              <p class="text-sm sm:text-base font-bold text-slate-900">
+                Email: <a href="mailto:manzinile06@gmail.com" class="text-emerald-700 underline hover:text-emerald-600">manzinile06@gmail.com</a> for custom business intelligence &amp; software models
+              </p>
+              <p class="text-[11px] text-slate-600">
+                Interactive Business Sales Manager Simulation &bull; Built by Lethabo Manzini
+              </p>
+            </div>
+
+            <button id="copyEmailBtn" type="button"
+              class="shrink-0 px-4 py-2.5 rounded-lg bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-semibold text-xs transition cursor-pointer shadow-sm">
+              Copy Email Address
+            </button>
+          </div>
+
+          <div class="pt-4 border-t border-emerald-200 flex flex-wrap items-center justify-between gap-3">
+            <button id="finaleBackBtn" type="button"
+              class="px-5 py-2.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm border border-slate-300 transition cursor-pointer">
+              &larr; Back to Stage 3
+            </button>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="finaleRestartBtn" type="button"
+                class="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+                Restart Simulation
+              </button>
+              <button id="finaleExitBtn" type="button"
+                class="px-5 py-2.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+                Exit to Main Menu
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    /* 25 October 2026
+       Structured the realistic South African SME Retail Dataset (Johannesburg Tech & Office Supply)
+       before pausing development until December. Used as the shared in-memory data store across
+       Stage 1 (C# POS), Stage 2 (SQL DB), Stage 3 (Power BI Dashboard), and Stage 4 (Summary). */
+    const INITIAL_CUSTOMERS = [
+      { id: 101, name: "Lethabo Manzini — ManDATA TECHzini", city: "Johannesburg CBD" },
+      { id: 102, name: "Pieter van der Merwe — Vaal Logistics", city: "Midrand" },
+      { id: 103, name: "Ayesha Patel — Greenstone Dental", city: "Edenvale" },
+      { id: 104, name: "Alon Mosk — StarGrid Energy", city: "Sandton" }
+    ];
+
+    const INITIAL_PRODUCTS = [
+      { id: 1, sku: "SKU-101", name: "Dell Latitude 5440 Laptop", category: "Computers", price: 14500, stock: 6 },
+      { id: 2, sku: "SKU-102", name: "Samsung 24\" IPS Monitor", category: "Displays", price: 3299, stock: 3 },
+      { id: 3, sku: "SKU-103", name: "Logitech MX Master 3S Mouse", category: "Accessories", price: 2199, stock: 9 },
+      { id: 4, sku: "SKU-104", name: "TP-Link Wi-Fi 6 Dual Router", category: "Networking", price: 1450, stock: 7 },
+      { id: 5, sku: "SKU-105", name: "Seagate 2TB External HDD", category: "Storage", price: 1399, stock: 11 },
+      { id: 6, sku: "SKU-106", name: "APC 850VA Back-UPS", category: "Power", price: 2450, stock: 4 }
+    ];
+
+    const INITIAL_SALES = [
+      { saleId: 5001, day: "Mon", customerId: 102, productId: 1, qty: 1, total: 14500 },
+      { saleId: 5002, day: "Mon", customerId: 101, productId: 3, qty: 2, total: 4398 },
+      { saleId: 5003, day: "Tue", customerId: 104, productId: 4, qty: 3, total: 4350 },
+      { saleId: 5004, day: "Tue", customerId: 103, productId: 5, qty: 2, total: 2798 },
+      { saleId: 5005, day: "Wed", customerId: 103, productId: 2, qty: 2, total: 6598 },
+      { saleId: 5006, day: "Wed", customerId: 102, productId: 6, qty: 2, total: 4900 },
+      { saleId: 5007, day: "Thu", customerId: 101, productId: 5, qty: 3, total: 4197 },
+      { saleId: 5008, day: "Thu", customerId: 104, productId: 1, qty: 1, total: 14500 },
+      { saleId: 5009, day: "Fri", customerId: 103, productId: 3, qty: 3, total: 6597 },
+      { saleId: 5010, day: "Fri", customerId: 104, productId: 4, qty: 2, total: 2900 },
+      { saleId: 5011, day: "Sat", customerId: 102, productId: 6, qty: 2, total: 4900 },
+      { saleId: 5012, day: "Sun", customerId: 101, productId: 5, qty: 2, total: 2798 }
+    ];
+
+    /* Centralized Application State */
+    const state = {
+      currentStage: 1,
+      customers: JSON.parse(JSON.stringify(INITIAL_CUSTOMERS)),
+      products: JSON.parse(JSON.stringify(INITIAL_PRODUCTS)),
+      sales: JSON.parse(JSON.stringify(INITIAL_SALES)),
+      lastSale: null,
+      lastSqlQuery: "",
+      saleRecorded: false,
+      sqlExecuted: false,
+      activeSqlTab: "sales"
+    };
+
+    function formatZAR(val) {
+      return "R" + Number(val).toLocaleString("en-ZA", { maximumFractionDigits: 0 });
+    }
+
+    /* =========================================================================
+       1. 3-PHASE PARTICLE INTRO (ATOMIC CORE -> PHOENIX -> LETHABO MANZINI)
+       ========================================================================= */
+    let introAnimFrame = null;
+    let introStartTime = null;
+    const INTRO_DURATION = 9000;
+
+    function startCinematicIntro() {
+      const overlay = document.getElementById("cinematicIntroOverlay");
+      const menu = document.getElementById("mainMenuOverlay");
+      const app = document.getElementById("simulationAppWrapper");
+      const canvas = document.getElementById("introCanvas");
+      const ctx = canvas.getContext("2d");
+      const bar = document.getElementById("introTimelineBar");
+      const caption = document.getElementById("introCaptionTag");
+
+      overlay.classList.remove("hidden", "overlay-fade-out");
+      menu.classList.remove("overlay-fade-in");
+      menu.classList.add("opacity-0", "pointer-events-none");
+      app.classList.add("hidden");
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const W = window.innerWidth;
+      const H = window.innerHeight;
+      const cx = W / 2;
+      const cy = H / 2;
+
+      const textTargets = [];
+      const off = document.createElement("canvas");
+      off.width = W;
+      off.height = H;
+      const octx = off.getContext("2d");
+      const fontSize = Math.max(26, Math.min(68, Math.floor(W * 0.062)));
+      octx.font = `900 ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      octx.textAlign = "center";
+      octx.textBaseline = "middle";
+      octx.fillStyle = "#ffffff";
+      octx.fillText("LETHABO MANZINI", cx, cy);
+
+      const img = octx.getImageData(0, 0, W, H).data;
+      const step = W < 640 ? 4 : 5;
+      for (let y = 0; y < H; y += step) {
+        for (let x = 0; x < W; x += step) {
+          if (img[(y * W + x) * 4 + 3] > 140) {
+            textTargets.push({ x, y });
+          }
+        }
+      }
+
+      const NUM_PARTICLES = Math.max(textTargets.length, 650);
+      const particles = [];
+      for (let i = 0; i < NUM_PARTICLES; i++) {
+        const angle = (i / NUM_PARTICLES) * Math.PI * 2;
+        const ring = i % 3;
+        const t = textTargets[i % textTargets.length] || { x: cx, y: cy };
+        const wingSpan = Math.min(W * 0.36, 260);
+        const norm = (i / NUM_PARTICLES) * 2 - 1;
+        const px = cx + norm * wingSpan;
+        const py = cy - Math.abs(norm) * 70 - Math.sin(Math.abs(norm) * Math.PI) * 55 + ((i % 7) - 3) * 6;
+
+        particles.push({
+          x: cx + Math.cos(angle) * 40,
+          y: cy + Math.sin(angle) * 40,
+          vx: (Math.random() - 0.5) * 4,
+          vy: (Math.random() - 0.5) * 4,
+          angle,
+          ring,
+          phoenixX: px,
+          phoenixY: py,
+          textX: t.x,
+          textY: t.y,
+          size: Math.random() * 2.1 + 1.1
+        });
+      }
+
+      introStartTime = performance.now();
+      if (introAnimFrame) cancelAnimationFrame(introAnimFrame);
+
+      function frame(now) {
+        const elapsed = now - introStartTime;
+        const progress = Math.min(1, elapsed / INTRO_DURATION);
+        bar.style.width = `${(progress * 100).toFixed(1)}%`;
+
+        ctx.fillStyle = "rgba(5, 8, 17, 0.28)";
+        ctx.fillRect(0, 0, W, H);
+
+        if (progress < 0.30) {
+          caption.textContent = "Phase I // C# • SQL • Power BI Core";
+          const radiusX = Math.min(W * 0.22, 155);
+          const radiusY = radiusX * 0.34;
+
+          const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 34);
+          grad.addColorStop(0, "rgba(251, 191, 36, 0.95)");
+          grad.addColorStop(0.5, "rgba(56, 189, 248, 0.45)");
+          grad.addColorStop(1, "rgba(5, 8, 17, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+          ctx.fill();
+
+          particles.forEach((p, idx) => {
+            const rot = (p.ring * Math.PI) / 3;
+            const a = p.angle + elapsed * 0.0045;
+            const ox = Math.cos(a) * radiusX;
+            const oy = Math.sin(a) * radiusY;
+            const tx = cx + ox * Math.cos(rot) - oy * Math.sin(rot);
+            const ty = cy + ox * Math.sin(rot) + oy * Math.cos(rot);
+            p.x += (tx - p.x) * 0.16;
+            p.y += (ty - p.y) * 0.16;
+
+            ctx.fillStyle = idx % 2 === 0 ? "#38bdf8" : "#fbbf24";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        } else if (progress < 0.56) {
+          caption.textContent = "Phase II // ManDATA TECHzini Phoenix";
+          const sub = (progress - 0.30) / 0.26;
+          const flap = Math.sin(elapsed * 0.014) * 26;
+          const riseY = -sub * 55;
+
+          particles.forEach((p, idx) => {
+            const distFromCenter = Math.abs(p.phoenixX - cx) / 220;
+            const tx = p.phoenixX;
+            const ty = p.phoenixY + riseY + flap * distFromCenter;
+            p.x += (tx - p.x) * 0.12;
+            p.y += (ty - p.y) * 0.12;
+
+            ctx.fillStyle = idx % 4 === 0 ? "#f97316" : idx % 2 === 0 ? "#fbbf24" : "#fde047";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size + 0.4, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        } else if (progress < 0.85) {
+          caption.textContent = "Phase III // Lethabo Manzini";
+          particles.forEach((p, idx) => {
+            p.x += (p.textX - p.x) * 0.18;
+            p.y += (p.textY - p.y) * 0.18;
+            ctx.fillStyle = idx % 5 === 0 ? "#34d399" : "#f8fafc";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 0.9, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        } else {
+          caption.textContent = "Entering Business Sales Manager...";
+          particles.forEach((p) => {
+            p.x += p.vx * 1.8;
+            p.y += p.vy * 1.8 - 1.2;
+            ctx.fillStyle = "rgba(251, 191, 36, 0.55)";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 0.8, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        if (progress < 1) {
+          introAnimFrame = requestAnimationFrame(frame);
+        } else {
+          finishIntroToMainMenu();
+        }
+      }
+
+      introAnimFrame = requestAnimationFrame(frame);
+    }
+
+    function finishIntroToMainMenu() {
+      if (introAnimFrame) cancelAnimationFrame(introAnimFrame);
+      const overlay = document.getElementById("cinematicIntroOverlay");
+      const menu = document.getElementById("mainMenuOverlay");
+
+      overlay.classList.add("overlay-fade-out");
+      menu.classList.remove("hidden", "opacity-0", "pointer-events-none");
+      menu.classList.add("overlay-fade-in");
+
+      setTimeout(() => {
+        overlay.classList.add("hidden");
+      }, 750);
+    }
+
+    /* =========================================================================
+       2. COSMIC DUST TRANSITION & 4-STAGE ROUTER
+       ========================================================================= */
+    function triggerCosmicDustBurst(onMidpoint) {
+      const canvas = document.getElementById("dustTransitionCanvas");
+      const ctx = canvas.getContext("2d");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.classList.remove("hidden");
+
+      const W = window.innerWidth;
+      const H = window.innerHeight;
+      const specks = Array.from({ length: 160 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 9,
+        vy: -Math.random() * 6 - 1.5,
+        r: Math.random() * 2.8 + 1,
+        color: Math.random() > 0.4 ? "#fbbf24" : "#34d399"
+      }));
+
+      const start = performance.now();
+      let swapped = false;
+
+      function tick(now) {
+        const t = Math.min(1, (now - start) / 620);
+        ctx.clearRect(0, 0, W, H);
+
+        if (t >= 0.45 && !swapped) {
+          swapped = true;
+          if (typeof onMidpoint === "function") onMidpoint();
+        }
+
+        const alpha = Math.sin(t * Math.PI);
+        specks.forEach(s => {
+          s.x += s.vx;
+          s.y += s.vy;
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        if (t < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          canvas.classList.add("hidden");
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function updateHeaderStageIndicators() {
+      document.querySelectorAll("[data-stage-dot]").forEach(el => {
+        const stageNum = Number(el.dataset.stageDot);
+        if (stageNum === state.currentStage) {
+          el.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 shadow-sm cursor-pointer";
+        } else if (stageNum < state.currentStage) {
+          el.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200 cursor-pointer";
+        } else {
+          el.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-300 cursor-pointer";
+        }
+      });
+    }
+
+    function switchStageWithDust(targetStage) {
+      const currentEl = document.getElementById(`screenStage${state.currentStage}`);
+      const nextEl = document.getElementById(`screenStage${targetStage}`);
+      if (!nextEl) return;
+
+      if (currentEl) currentEl.classList.add("stage-dust-exit");
+
+      triggerCosmicDustBurst(() => {
+        document.querySelectorAll(".stage-screen").forEach(sec => {
+          sec.classList.add("hidden");
+          sec.classList.remove("stage-dust-exit", "stage-dust-enter");
+        });
+        state.currentStage = targetStage;
+        updateHeaderStageIndicators();
+
+        if (targetStage === 1) {
+          renderStage1UI();
+        } else if (targetStage === 2) {
+          renderStage2Table();
+          if (state.sqlExecuted) renderCategoryPieChart();
+        } else if (targetStage === 3) {
+          renderStage3Dashboard();
+        } else if (targetStage === 4) {
+          renderStage4Summary();
+        }
+
+        nextEl.classList.remove("hidden");
+        nextEl.classList.add("stage-dust-enter");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    /* =========================================================================
+       3. STAGE 1 LOGIC — C# POINT-OF-SALE & STOCK VALIDATION
+       ========================================================================= */
+    function renderStage1UI() {
+      const custSelect = document.getElementById("posCustomerSelect");
+      const prodSelect = document.getElementById("posProductSelect");
+      const prevCust = custSelect.value;
+      const prevProd = prodSelect.value;
+
+      custSelect.innerHTML = state.customers.map(c =>
+        `<option value="${c.id}">${c.name} (${c.city})</option>`
+      ).join("");
+      if (prevCust && state.customers.some(c => c.id === Number(prevCust))) {
+        custSelect.value = prevCust;
+      }
+
+      prodSelect.innerHTML = state.products.map(p =>
+        `<option value="${p.id}">${p.sku} — ${p.name} (${formatZAR(p.price)})</option>`
+      ).join("");
+      if (prevProd && state.products.some(p => p.id === Number(prevProd))) {
+        prodSelect.value = prevProd;
+      }
+
+      const tbody = document.getElementById("stage1StockBody");
+      tbody.innerHTML = state.products.map(p => {
+        const isLow = p.stock <= 4;
+        const isUpdated = state.lastSale && state.lastSale.productId === p.id;
+        return `
+          <tr class="${isUpdated ? "updated-row" : "hover:bg-slate-50"}">
+            <td class="py-2.5 px-3 font-mono font-bold text-purple-700">${p.sku}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-900">${p.name}</td>
+            <td class="py-2.5 px-3 text-right font-mono">${formatZAR(p.price)}</td>
+            <td class="py-2.5 px-3 text-right font-mono font-bold ${isLow ? "text-rose-700" : "text-emerald-700"}">${p.stock}</td>
+          </tr>
+        `;
+      }).join("");
+
+      updatePosCalculationPreview();
+    }
+
+    function updatePosCalculationPreview() {
+      const prodId = Number(document.getElementById("posProductSelect").value);
+      const qty = Math.max(1, Number(document.getElementById("posQtyInput").value) || 1);
+      const prod = state.products.find(p => p.id === prodId) || state.products[0];
+      if (!prod) return;
+
+      document.getElementById("posStockDisplay").textContent = `${prod.stock} units`;
+      document.getElementById("posStockDisplay").className =
+        `font-mono font-bold ${prod.stock <= 4 ? "text-rose-700" : "text-slate-900"}`;
+      document.getElementById("posUnitPriceDisplay").textContent = formatZAR(prod.price);
+      document.getElementById("posTotalDisplay").textContent = formatZAR(prod.price * qty);
+    }
+
+    function handleRecordSaleInCSharp() {
+      const customerId = Number(document.getElementById("posCustomerSelect").value);
+      const productId = Number(document.getElementById("posProductSelect").value);
+      const qty = Math.max(1, Number(document.getElementById("posQtyInput").value) || 1);
+
+      const customer = state.customers.find(c => c.id === customerId);
+      const product = state.products.find(p => p.id === productId);
+      if (!customer || !product) return;
+
+      const banner = document.getElementById("csharpAlertBanner");
+      const alertText = document.getElementById("csharpAlertText");
+      const restockBtn = document.getElementById("quickRestockStage1Btn");
+
+      if (qty > product.stock) {
+        banner.className = "p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 font-medium flex flex-wrap items-center justify-between gap-2";
+        alertText.innerHTML = `<strong>C# Validation Blocked Sale:</strong> <code class="font-mono font-bold">InvalidOperationException</code> — Requested ${qty} units of <strong>${product.name}</strong>, but only <strong>${product.stock}</strong> remain in warehouse stock.`;
+        restockBtn.classList.remove("hidden");
+        return;
+      }
+
+      restockBtn.classList.add("hidden");
+      product.stock -= qty;
+      const newSaleId = Math.max(...state.sales.map(s => s.saleId)) + 1;
+      const total = product.price * qty;
+
+      const saleRecord = {
+        saleId: newSaleId,
+        day: "Sun",
+        customerId: customer.id,
+        productId: product.id,
+        qty,
+        total
+      };
+      state.sales.push(saleRecord);
+      state.lastSale = saleRecord;
+      state.saleRecorded = true;
+
+      state.lastSqlQuery = `-- Generated by C# OrderService.RecordSaleAsync()
+BEGIN TRANSACTION;
+
+INSERT INTO dbo.Sales (SaleID, SaleDay, CustomerID, ProductID, Quantity, TotalAmount)
+VALUES (${newSaleId}, 'Sun', ${customer.id}, ${product.id}, ${qty}, ${total.toFixed(2)});
+
+UPDATE dbo.Products
+SET StockQty = StockQty - ${qty} -- Remaining: ${product.stock}
+WHERE ProductID = ${product.id};
+
+COMMIT TRANSACTION;`;
+
+      banner.className = "p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 font-medium flex flex-wrap items-center justify-between gap-2";
+      alertText.innerHTML = `<strong>C# Order Validated (#${newSaleId}):</strong> Sold ${qty}&times; <strong>${product.name}</strong> to <strong>${customer.name}</strong> for <strong>${formatZAR(total)}</strong>. Warehouse stock updated to ${product.stock} units.`;
+
+      document.getElementById("stage1BtnWrapper").classList.remove("spotlight-target");
+      document.getElementById("badgeStage1").classList.add("hidden");
+      document.getElementById("moveToStage2Btn").classList.remove("hidden");
+
+      renderStage1UI();
+    }
+
+    /* =========================================================================
+       4. STAGE 2 LOGIC — SQL RELATIONAL DATABASE INSPECTOR & CATEGORY PIE
+       ========================================================================= */
+    function renderStage2Table() {
+      const head = document.getElementById("sqlInspectorHead");
+      const body = document.getElementById("sqlInspectorBody");
+
+      if (state.activeSqlTab === "sales") {
+        head.innerHTML = `<tr>
+          <th class="py-2 px-3">SaleID (PK)</th>
+          <th class="py-2 px-3">Day</th>
+          <th class="py-2 px-3">Customer (FK)</th>
+          <th class="py-2 px-3">Product (FK)</th>
+          <th class="py-2 px-3 text-right">Qty</th>
+          <th class="py-2 px-3 text-right">TotalAmount</th>
+        </tr>`;
+        const recentSales = [...state.sales].reverse();
+        body.innerHTML = recentSales.map(s => {
+          const cust = state.customers.find(c => c.id === s.customerId);
+          const prod = state.products.find(p => p.id === s.productId);
+          const isNew = state.lastSale && state.lastSale.saleId === s.saleId;
+          return `<tr class="${isNew ? "updated-row font-bold" : "hover:bg-slate-50"}">
+            <td class="py-2 px-3 text-blue-700 font-bold">#${s.saleId}</td>
+            <td class="py-2 px-3">${s.day}</td>
+            <td class="py-2 px-3">${cust ? cust.name.split("—")[0].trim() : s.customerId}</td>
+            <td class="py-2 px-3">${prod ? prod.sku : s.productId}</td>
+            <td class="py-2 px-3 text-right">${s.qty}</td>
+            <td class="py-2 px-3 text-right font-bold">${formatZAR(s.total)}</td>
+          </tr>`;
+        }).join("");
+      } else if (state.activeSqlTab === "products") {
+        head.innerHTML = `<tr>
+          <th class="py-2 px-3">ProductID (PK)</th>
+          <th class="py-2 px-3">SKU</th>
+          <th class="py-2 px-3">ProductName</th>
+          <th class="py-2 px-3">Category</th>
+          <th class="py-2 px-3 text-right">UnitPrice</th>
+          <th class="py-2 px-3 text-right">StockQty</th>
+        </tr>`;
+        body.innerHTML = state.products.map(p => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2 px-3 text-blue-700 font-bold">${p.id}</td>
+            <td class="py-2 px-3">${p.sku}</td>
+            <td class="py-2 px-3">${p.name}</td>
+            <td class="py-2 px-3">${p.category}</td>
+            <td class="py-2 px-3 text-right">${formatZAR(p.price)}</td>
+            <td class="py-2 px-3 text-right font-bold ${p.stock <= 4 ? "text-rose-700" : "text-emerald-700"}">${p.stock}</td>
+          </tr>
+        `).join("");
+      } else {
+        head.innerHTML = `<tr>
+          <th class="py-2 px-3">CustomerID (PK)</th>
+          <th class="py-2 px-3">FullName</th>
+          <th class="py-2 px-3">City</th>
+          <th class="py-2 px-3 text-right">TotalOrders</th>
+        </tr>`;
+        body.innerHTML = state.customers.map(c => {
+          const count = state.sales.filter(s => s.customerId === c.id).length;
+          return `<tr class="hover:bg-slate-50">
+            <td class="py-2 px-3 text-blue-700 font-bold">${c.id}</td>
+            <td class="py-2 px-3">${c.name}</td>
+            <td class="py-2 px-3">${c.city}</td>
+            <td class="py-2 px-3 text-right font-bold">${count}</td>
+          </tr>`;
+        }).join("");
+      }
+    }
+
+    function renderCategoryPieChart() {
+      const section = document.getElementById("sqlPieSection");
+      section.classList.remove("hidden");
+
+      const categoryTotals = {};
+      state.sales.forEach(s => {
+        const prod = state.products.find(p => p.id === s.productId);
+        const cat = prod ? prod.category : "Other";
+        categoryTotals[cat] = (categoryTotals[cat] || 0) + s.total;
+      });
+
+      const palette = ["#2563eb", "#7e22ce", "#f59e0b", "#10b981", "#06b6d4", "#f43f5e"];
+      const entries = Object.entries(categoryTotals).map(([label, value], idx) => ({
+        label,
+        value,
+        color: palette[idx % palette.length]
+      }));
+
+      const grandTotal = entries.reduce((sum, e) => sum + e.value, 0) || 1;
+      const svg = document.getElementById("categoryPieSvg");
+      const legend = document.getElementById("categoryLegendBox");
+      const hoverText = document.getElementById("pieHoverText");
+
+      let angle = -Math.PI / 2;
+      const cx = 110, cy = 110, r = 90;
+
+      svg.innerHTML = entries.map(e => {
+        const sliceAngle = (e.value / grandTotal) * Math.PI * 2;
+        const x1 = cx + r * Math.cos(angle);
+        const y1 = cy + r * Math.sin(angle);
+        const endAngle = angle + sliceAngle;
+        const x2 = cx + r * Math.cos(endAngle);
+        const y2 = cy + r * Math.sin(endAngle);
+        const largeArc = sliceAngle > Math.PI ? 1 : 0;
+        const pct = ((e.value / grandTotal) * 100).toFixed(1);
+        angle = endAngle;
+
+        return `<path class="pie-slice"
+          d="M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z"
+          fill="${e.color}" stroke="#ffffff" stroke-width="2"
+          data-label="${e.label}" data-val="${formatZAR(e.value)}" data-pct="${pct}%" />`;
+      }).join("");
+
+      svg.querySelectorAll(".pie-slice").forEach(slice => {
+        slice.addEventListener("mouseenter", () => {
+          hoverText.textContent = `${slice.dataset.label}: ${slice.dataset.val} (${slice.dataset.pct})`;
+        });
+      });
+
+      legend.innerHTML = entries.map(e => {
+        const pct = ((e.value / grandTotal) * 100).toFixed(1);
+        return `
+          <div class="flex items-center justify-between text-xs bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-sm shrink-0" style="background:${e.color}"></span>
+              <span class="font-semibold text-slate-800">${e.label}</span>
+            </div>
+            <div class="font-mono font-bold text-slate-900">${formatZAR(e.value)} <span class="text-slate-400 font-normal">(${pct}%)</span></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* =========================================================================
+       5. STAGE 3 LOGIC — POWER BI EXECUTIVE DASHBOARD
+       ========================================================================= */
+    function renderStage3Dashboard() {
+      const totalRev = state.sales.reduce((sum, s) => sum + s.total, 0);
+      const orderCount = state.sales.length;
+      const aov = orderCount ? Math.round(totalRev / orderCount) : 0;
+      const lowStockCount = state.products.filter(p => p.stock <= 4).length;
+
+      const productRanking = state.products.map(p => {
+        const salesForProd = state.sales.filter(s => s.productId === p.id);
+        const units = salesForProd.reduce((sum, s) => sum + s.qty, 0);
+        const rev = salesForProd.reduce((sum, s) => sum + s.total, 0);
+        return { ...p, units, rev };
+      }).sort((a, b) => b.units - a.units || b.rev - a.rev);
+
+      const best = productRanking[0];
+
+      document.getElementById("pbiKpiRevenue").textContent = formatZAR(totalRev);
+      document.getElementById("pbiKpiOrders").textContent = `${orderCount} completed invoices`;
+      document.getElementById("pbiKpiBestProduct").textContent = best ? best.name : "—";
+      document.getElementById("pbiKpiBestUnits").textContent = best ? `${best.units} units sold (${formatZAR(best.rev)})` : "0 units";
+      document.getElementById("pbiKpiAov").textContent = formatZAR(aov);
+      document.getElementById("pbiKpiLowStock").textContent = `${lowStockCount} ${lowStockCount === 1 ? "Item" : "Items"}`;
+
+      renderDailySalesBarChart();
+
+      const maxUnits = Math.max(...productRanking.map(p => p.units), 1);
+      document.getElementById("pbiBestSellerList").innerHTML = productRanking.map((p, idx) => {
+        const barPct = Math.round((p.units / maxUnits) * 100);
+        const isLow = p.stock <= 4;
+        return `
+          <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-900 truncate">#${idx + 1} ${p.name}</div>
+                <div class="text-[11px] text-slate-500">${p.units} sold &bull; ${formatZAR(p.rev)}</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${isLow ? "bg-rose-100 text-rose-800" : "bg-emerald-100 text-emerald-800"}">
+                  Stock: ${p.stock}
+                </span>
+                <button type="button" data-restock-id="${p.id}"
+                  class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] cursor-pointer transition">
+                  +5 Restock
+                </button>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-amber-500 rounded-full" style="width: ${barPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-restock-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.restockId);
+          const prod = state.products.find(p => p.id === id);
+          if (prod) {
+            prod.stock += 5;
+            renderStage3Dashboard();
+          }
+        });
+      });
+    }
+
+    function renderDailySalesBarChart() {
+      const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      const dailyTotals = days.map(day => ({
+        day,
+        total: state.sales.filter(s => s.day === day).reduce((sum, s) => sum + s.total, 0)
+      }));
+
+      const maxVal = Math.max(...dailyTotals.map(d => d.total), 1000);
+      const svg = document.getElementById("dailySalesSvg");
+      const readout = document.getElementById("dailyBarHoverReadout");
+
+      const chartBottom = 175;
+      const chartTop = 20;
+      const usableHeight = chartBottom - chartTop;
+      const barWidth = 38;
+      const spacing = 62;
+
+      svg.innerHTML = dailyTotals.map((d, i) => {
+        const x = 22 + i * spacing;
+        const barH = Math.max(6, Math.round((d.total / maxVal) * usableHeight));
+        const y = chartBottom - barH;
+        const isToday = d.day === "Sun";
+        return `
+          <g class="cursor-pointer daily-bar-group" data-day="${d.day}" data-total="${formatZAR(d.total)}">
+            <rect x="${x}" y="${y}" width="${barWidth}" height="${barH}" rx="6"
+              fill="${isToday ? "#f59e0b" : "#2563eb"}" />
+            <text x="${x + barWidth / 2}" y="${y - 6}" text-anchor="middle" fill="#334155" font-size="10" font-weight="700">
+              ${Math.round(d.total / 1000)}k
+            </text>
+            <text x="${x + barWidth / 2}" y="195" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">
+              ${d.day}
+            </text>
+          </g>
+        `;
+      }).join("");
+
+      svg.querySelectorAll(".daily-bar-group").forEach(grp => {
+        grp.addEventListener("mouseenter", () => {
+          readout.textContent = `${grp.dataset.day} Total Revenue: ${grp.dataset.total}`;
+        });
+      });
+    }
+
+    /* =========================================================================
+       6. STAGE 4 LOGIC — END-TO-END BUSINESS SUMMARY & RANKINGS
+       ========================================================================= */
+    function renderStage4Summary() {
+      const productStats = state.products.map(p => {
+        const prodSales = state.sales.filter(s => s.productId === p.id);
+        const unitsSold = prodSales.reduce((sum, s) => sum + s.qty, 0);
+        const rev = prodSales.reduce((sum, s) => sum + s.total, 0);
+        return { ...p, unitsSold, rev };
+      }).sort((a, b) => b.unitsSold - a.unitsSold || b.rev - a.rev);
+
+      const customerStats = state.customers.map(c => {
+        const custSales = state.sales.filter(s => s.customerId === c.id);
+        const totalSpent = custSales.reduce((sum, s) => sum + s.total, 0);
+        return { ...c, totalSpent, orders: custSales.length };
+      }).sort((a, b) => b.totalSpent - a.totalSpent);
+
+      const topProduct = productStats[0];
+      const topCustomer = customerStats[0];
+      const totalRev = state.sales.reduce((sum, s) => sum + s.total, 0);
+      const lowStockItems = state.products.filter(p => p.stock <= 4).length;
+
+      document.getElementById("stage4SummaryChip").textContent =
+        `Total Revenue: ${formatZAR(totalRev)} (${state.sales.length} Invoices)`;
+
+      document.getElementById("stage4HighlightCards").innerHTML = `
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-800">#1 Best-Selling Product</div>
+          <div class="text-base font-extrabold text-slate-900 mt-0.5 truncate">${topProduct.name}</div>
+          <div class="text-xs text-slate-600 mt-0.5">${topProduct.unitsSold} units sold &bull; ${formatZAR(topProduct.rev)} revenue</div>
+        </div>
+        <div class="p-4 rounded-xl bg-purple-50 border border-purple-200">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-purple-700">Top VIP Customer Account</div>
+          <div class="text-base font-extrabold text-slate-900 mt-0.5 truncate">${topCustomer.name}</div>
+          <div class="text-xs text-slate-600 mt-0.5">${formatZAR(topCustomer.totalSpent)} across ${topCustomer.orders} orders (${topCustomer.city})</div>
+        </div>
+        <div class="p-4 rounded-xl ${lowStockItems > 0 ? "bg-rose-50 border-rose-200" : "bg-emerald-50 border-emerald-200"} border">
+          <div class="text-[11px] font-bold uppercase tracking-wider ${lowStockItems > 0 ? "text-rose-700" : "text-emerald-700"}">Warehouse Stock Health</div>
+          <div class="text-base font-extrabold text-slate-900 mt-0.5">${lowStockItems > 0 ? `${lowStockItems} Low-Stock Alert(s)` : "All Stock Healthy"}</div>
+          <div class="text-xs text-slate-600 mt-0.5">${lowStockItems > 0 ? "Reorder threshold: <= 4 units remaining" : "Every SKU has > 4 units ready"}</div>
+        </div>
+      `;
+
+      document.getElementById("stage4MatrixBody").innerHTML = productStats.map((p, idx) => {
+        const isLow = p.stock <= 4;
+        const isRecent = state.lastSale && state.lastSale.productId === p.id;
+        return `
+          <tr class="${isRecent ? "bg-amber-50/90 font-semibold" : "hover:bg-slate-50"}">
+            <td class="py-2.5 px-3 font-mono font-bold text-slate-700">#${idx + 1}</td>
+            <td class="py-2.5 px-3 font-mono text-purple-700 font-bold">${p.sku}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-900">${p.name} ${isRecent ? '<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-slate-900 text-amber-300">Sold Today</span>' : ""}</td>
+            <td class="py-2.5 px-3 text-slate-600">${p.category}</td>
+            <td class="py-2.5 px-3 text-right font-mono">${formatZAR(p.price)}</td>
+            <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">${p.unitsSold}</td>
+            <td class="py-2.5 px-3 text-right font-mono font-bold ${isLow ? "text-rose-700" : "text-emerald-700"}">${p.stock}</td>
+            <td class="py-2.5 px-3 text-right font-mono font-extrabold text-slate-900">${formatZAR(p.rev)}</td>
+            <td class="py-2.5 px-3">
+              <span class="px-2.5 py-1 rounded-full font-bold text-xs ${isLow ? "bg-rose-100 text-rose-800" : "bg-emerald-100 text-emerald-800"}">
+                ${isLow ? "Reorder Soon" : "In Stock"}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    /* =========================================================================
+       7. NAVIGATION, RESTART & EVENT BINDINGS
+       ========================================================================= */
+    function restartSimulationToStage1() {
+      state.customers = JSON.parse(JSON.stringify(INITIAL_CUSTOMERS));
+      state.products = JSON.parse(JSON.stringify(INITIAL_PRODUCTS));
+      state.sales = JSON.parse(JSON.stringify(INITIAL_SALES));
+      state.lastSale = null;
+      state.lastSqlQuery = "";
+      state.saleRecorded = false;
+      state.sqlExecuted = false;
+      state.activeSqlTab = "sales";
+
+      // Reset Stage 1 UI
+      document.getElementById("posQtyInput").value = 1;
+      document.getElementById("stage1BtnWrapper").classList.add("spotlight-target");
+      document.getElementById("badgeStage1").classList.remove("hidden");
+      document.getElementById("moveToStage2Btn").classList.add("hidden");
+      document.getElementById("quickRestockStage1Btn").classList.add("hidden");
+      document.getElementById("csharpAlertBanner").className = "p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium flex flex-wrap items-center justify-between gap-2";
+      document.getElementById("csharpAlertText").innerHTML = `<strong>C# Guard Active:</strong> Select an item and quantity below. Try ordering more than available stock to see C# throw an <code class="font-mono font-bold">InvalidOperationException</code>!`;
+
+      // Reset Stage 2 UI
+      document.getElementById("stage2BtnWrapper").classList.add("spotlight-target");
+      document.getElementById("badgeStage2").classList.remove("hidden");
+      document.getElementById("moveToStage3Btn").classList.add("hidden");
+      document.getElementById("sqlPieSection").classList.add("hidden");
+      document.getElementById("sqlStatusTag").textContent = "WAITING";
+      document.getElementById("sqlStatusTag").className = "px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-mono font-bold";
+      document.getElementById("sqlConsolePre").textContent = `-- Waiting for user to press [Execute SQL Transaction]...
+-- Relational Tables Ready:
+--   dbo.Customers (PK: CustomerID)
+--   dbo.Products  (PK: ProductID)
+--   dbo.Sales     (PK: SaleID, FK: CustomerID, ProductID)`;
+      document.querySelectorAll(".sql-pipe-node").forEach(n => {
+        n.className = "sql-pipe-node p-3.5 rounded-xl border border-slate-200 bg-slate-50 transition";
+      });
+
+      renderStage1UI();
+
+      if (state.currentStage !== 1) {
+        switchStageWithDust(1);
+      } else {
+        triggerCosmicDustBurst(() => updateHeaderStageIndicators());
+      }
+    }
+
+    function exitToMainMenu() {
+      const app = document.getElementById("simulationAppWrapper");
+      const menu = document.getElementById("mainMenuOverlay");
+
+      triggerCosmicDustBurst(() => {
+        app.classList.add("hidden");
+        menu.classList.remove("hidden", "opacity-0", "pointer-events-none");
+        menu.classList.add("overlay-fade-in");
+      });
+    }
+
+    function enterSimulationFromMenu() {
+      const menu = document.getElementById("mainMenuOverlay");
+      const app = document.getElementById("simulationAppWrapper");
+
+      menu.classList.remove("overlay-fade-in");
+      menu.classList.add("opacity-0", "pointer-events-none", "hidden");
+      app.classList.remove("hidden");
+
+      document.querySelectorAll(".stage-screen").forEach(s => s.classList.add("hidden"));
+      state.currentStage = 1;
+      updateHeaderStageIndicators();
+      renderStage1UI();
+
+      const s1 = document.getElementById("screenStage1");
+      s1.classList.remove("hidden");
+      s1.classList.add("stage-dust-enter");
+
+      triggerCosmicDustBurst();
+    }
+
+    function safeCopyToClipboard(text, btnElement, originalLabel, successLabel) {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+
+      if (btnElement) {
+        btnElement.textContent = successLabel;
+        setTimeout(() => {
+          btnElement.textContent = originalLabel;
+        }, 2400);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderStage1UI();
+      startCinematicIntro();
+
+      // Intro & Main Menu Controls
+      document.getElementById("skipIntroBtn").addEventListener("click", finishIntroToMainMenu);
+      document.getElementById("replayIntroBtn").addEventListener("click", startCinematicIntro);
+      document.getElementById("enterSimulationBtn").addEventListener("click", enterSimulationFromMenu);
+
+      // Persistent Header Navigation
+      document.getElementById("globalBackBtn").addEventListener("click", () => {
+        if (state.currentStage > 1) {
+          switchStageWithDust(state.currentStage - 1);
+        } else {
+          exitToMainMenu();
+        }
+      });
+      document.getElementById("globalRestartBtn").addEventListener("click", restartSimulationToStage1);
+      document.getElementById("globalExitBtn").addEventListener("click", exitToMainMenu);
+
+      document.querySelectorAll("[data-stage-dot]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = Number(btn.dataset.stageDot);
+          if (target !== state.currentStage) switchStageWithDust(target);
+        });
+      });
+
+      // Stage 1 Events (C# POS)
+      document.getElementById("posProductSelect").addEventListener("change", updatePosCalculationPreview);
+      document.getElementById("posQtyInput").addEventListener("input", updatePosCalculationPreview);
+      document.getElementById("recordSaleBtn").addEventListener("click", handleRecordSaleInCSharp);
+
+      document.getElementById("quickRestockStage1Btn").addEventListener("click", () => {
+        const prodId = Number(document.getElementById("posProductSelect").value);
+        const prod = state.products.find(p => p.id === prodId);
+        if (prod) {
+          prod.stock += 5;
+          renderStage1UI();
+          document.getElementById("quickRestockStage1Btn").classList.add("hidden");
+          document.getElementById("csharpAlertBanner").className = "p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 font-medium flex flex-wrap items-center justify-between gap-2";
+          document.getElementById("csharpAlertText").innerHTML = `<strong>Warehouse Replenished:</strong> Added +5 units to ${prod.name} (Now ${prod.stock} in stock). You can now press <strong>Record Sale in C# App</strong>!`;
+        }
+      });
+
+      document.getElementById("toggleAddCustomerBtn").addEventListener("click", () => {
+        document.getElementById("addCustomerPanel").classList.toggle("hidden");
+      });
+
+      document.getElementById("saveCustomerBtn").addEventListener("click", () => {
+        const name = document.getElementById("newCustomerName").value.trim();
+        const city = document.getElementById("newCustomerCity").value.trim() || "Johannesburg";
+        if (!name) return;
+
+        const newId = Math.max(...state.customers.map(c => c.id)) + 1;
+        state.customers.push({ id: newId, name, city });
+        document.getElementById("newCustomerName").value = "";
+        document.getElementById("newCustomerCity").value = "";
+        document.getElementById("addCustomerPanel").classList.add("hidden");
+
+        renderStage1UI();
+        document.getElementById("posCustomerSelect").value = newId;
+      });
+
+      document.getElementById("moveToStage2Btn").addEventListener("click", () => switchStageWithDust(2));
+
+      // Stage 2 Events (SQL Database)
+      document.getElementById("executeSqlBtn").addEventListener("click", () => {
+        state.sqlExecuted = true;
+        document.getElementById("stage2BtnWrapper").classList.remove("spotlight-target");
+        document.getElementById("badgeStage2").classList.add("hidden");
+
+        document.getElementById("sqlStatusTag").textContent = "COMMITTED";
+        document.getElementById("sqlStatusTag").className = "px-2 py-0.5 rounded bg-emerald-400 text-slate-950 text-[10px] font-mono font-bold";
+
+        const nodes = document.querySelectorAll(".sql-pipe-node");
+        nodes.forEach((node, idx) => {
+          setTimeout(() => {
+            node.className = "sql-pipe-node p-3.5 rounded-xl border-2 border-blue-500 bg-blue-50 shadow-sm transition";
+            node.children[0].className = "text-[11px] font-bold uppercase tracking-wider text-blue-700";
+          }, idx * 150);
+        });
+
+        const defaultSql = `-- Sample T-SQL Query Executed Against SalesManagerDB:
+SELECT TOP 5 s.SaleID, c.FullName, p.ProductName, s.Quantity, s.TotalAmount
+FROM Sales s
+JOIN Customers c ON s.CustomerID = c.CustomerID
+JOIN Products  p ON s.ProductID  = p.ProductID
+ORDER BY s.SaleID DESC;`;
+
+        document.getElementById("sqlConsolePre").textContent = state.lastSqlQuery || defaultSql;
+        renderStage2Table();
+        renderCategoryPieChart();
+        document.getElementById("moveToStage3Btn").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".sql-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeSqlTab = btn.dataset.sqltab;
+          document.querySelectorAll(".sql-tab-btn").forEach(b => {
+            b.className = b.dataset.sqltab === state.activeSqlTab
+              ? "sql-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white cursor-pointer"
+              : "sql-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 cursor-pointer";
+          });
+          renderStage2Table();
+        });
+      });
+
+      document.getElementById("moveToStage3Btn").addEventListener("click", () => switchStageWithDust(3));
+
+      // Stage 3 -> Stage 4
+      document.getElementById("moveToStage4Btn").addEventListener("click", () => switchStageWithDust(4));
+
+      // Stage 4 Footer Controls
+      document.getElementById("copyEmailBtn").addEventListener("click", function () {
+        safeCopyToClipboard("manzinile06@gmail.com", this, "Copy Email Address", "Copied: manzinile06@gmail.com");
+      });
+
+      document.getElementById("finaleBackBtn").addEventListener("click", () => switchStageWithDust(3));
+      document.getElementById("finaleRestartBtn").addEventListener("click", restartSimulationToStage1);
+      document.getElementById("finaleExitBtn").addEventListener("click", exitToMainMenu);
+    });
+  </script>
+</body>
+</html>
